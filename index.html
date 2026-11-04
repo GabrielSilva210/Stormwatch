@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stormwatch - Clima</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="camada ceu-limpo"></div>
+    <div class="camada ceu-nublado" id="ceuNublado"></div>
+    <div class="camada ceu-chuva" id="ceuChuva"></div>
+
+    <div class="camada sol" id="sol">
+      <div class="raios"></div><div class="brilho"></div><div class="disco"></div>
+    </div>
+
+    <div class="camada leves" id="leves">
+      <div class="nuvem l1"></div><div class="nuvem l2"></div><div class="nuvem l3"></div>
+    </div>
+    <div class="camada pesadas" id="pesadas">
+      <div class="nuvem p1"></div><div class="nuvem p2"></div><div class="nuvem p3"></div>
+    </div>
+
+    <div class="camada neblina" id="neblina"></div>
+    <canvas class="camada" id="chuva"></canvas>
+    <div class="camada relampago" id="raio"></div>
+
+    <div class="topo-conteudo">
+      <h1>Stormwatch</h1>
+      <p class="subtitulo">O clima de qualquer cidade, agora e nos próximos dias.</p>
+
+      <div class="busca">
+        <div class="campo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="text" id="cidade" placeholder="Digite o nome da cidade" aria-label="Nome da cidade" autocomplete="off">
+        </div>
+        <button type="button" id="buscar">Pesquisar</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="cartao favoritas">
+      <h2>Cidades favoritas</h2>
+      <ul id="lista-favoritas"></ul>
+    </section>
+
+    <section id="resultado" aria-live="polite"></section>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="fundo.js"></script>
+</body>
+</html>

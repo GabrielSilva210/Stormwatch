@@ -1,0 +1,812 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #eef3fa;
+  --card: #ffffff;
+  --card-2: #f2f6fc;
+  --borda: #dde7f3;
+  --texto: #0f1b2d;
+  --texto-2: #5a6b80;
+  --azul: #2b6fcf;
+  --azul-esc: #1a4f9e;
+  --amarelo: #f2b705;
+  --perigo: #c4223b;
+  --sombra: 0 14px 34px -16px rgba(18, 49, 92, .35), 0 2px 6px rgba(18, 49, 92, .06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a1420;
+    --card: #121f31;
+    --card-2: #182a41;
+    --borda: #243850;
+    --texto: #e8eff8;
+    --texto-2: #92a5bb;
+    --azul: #6aa8ff;
+    --azul-esc: #1a4f9e;
+    --perigo: #ff7a8e;
+    --sombra: 0 14px 34px -16px rgba(0, 0, 0, .7), 0 2px 6px rgba(0, 0, 0, .3);
+  }
+}
+
+body {
+  margin: 0;
+  font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--texto);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+/* ===================== TOPO / CÉU ===================== */
+
+.topo {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 44px 16px 88px;
+  text-align: center;
+  color: #fff;
+  background: #2b6fcf;
+}
+
+.topo-conteudo {
+  position: relative;
+  z-index: 10;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.topo h1 {
+  margin: 0;
+  font-size: clamp(32px, 6vw, 44px);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, .3);
+}
+
+.subtitulo {
+  margin: 2px 0 24px;
+  font-size: 16px;
+  font-weight: 300;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .35);
+}
+
+.busca {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .18);
+  border: 1px solid rgba(255, 255, 255, .35);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .4);
+}
+
+.campo {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.campo svg {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  color: #5a6b80;
+  pointer-events: none;
+}
+
+.busca input {
+  width: 100%;
+  padding: 13px 16px 13px 44px;
+  font: inherit;
+  font-size: 16px;
+  color: #0f1b2d;
+  background: #fff;
+  border: 0;
+  border-radius: 999px;
+  outline: none;
+}
+
+.busca input:focus-visible {
+  box-shadow: 0 0 0 3px rgba(242, 183, 5, .7);
+}
+
+.busca button {
+  padding: 0 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a2330;
+  background: var(--amarelo);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s, transform .1s;
+}
+
+.busca button:hover {
+  background: #ffc92e;
+}
+
+.busca button:active {
+  transform: scale(.97);
+}
+
+.busca button:disabled {
+  background: #c9ced6;
+  color: #6b7480;
+  cursor: not-allowed;
+}
+
+/* camadas do céu */
+.camada {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+canvas.camada {
+  width: 100%;
+  height: 100%;
+}
+
+.ceu-limpo   { background: linear-gradient(180deg, #1c5fd0 0%, #4b95ea 60%, #8fc4f5 100%); }
+.ceu-nublado { background: linear-gradient(180deg, #55708c 0%, #8497aa 60%, #a9b6c3 100%); opacity: 0; }
+.ceu-chuva   { background: linear-gradient(180deg, #19242f 0%, #2c3c4d 55%, #46586a 100%); opacity: 0; }
+
+.sol .brilho {
+  position: absolute;
+  top: -80px;
+  right: 6%;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 200, .95) 0%, rgba(255, 224, 120, .55) 22%, rgba(255, 200, 80, .18) 48%, transparent 70%);
+}
+
+.sol .raios {
+  position: absolute;
+  top: -80px;
+  right: 6%;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 240, 190, .28) 0 6deg, transparent 6deg 20deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 68%);
+          mask-image: radial-gradient(circle, #000 0%, transparent 68%);
+  filter: blur(3px);
+  animation: gira 80s linear infinite;
+}
+
+.sol .disco {
+  position: absolute;
+  top: 30px;
+  right: calc(6% + 144px);
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fffbe6, #ffe27a 70%);
+  box-shadow: 0 0 40px 14px rgba(255, 232, 140, .8);
+}
+
+@keyframes gira {
+  to { transform: rotate(360deg); }
+}
+
+.nuvem {
+  position: absolute;
+  width: 360px;
+  height: 120px;
+  background:
+    radial-gradient(ellipse 34% 50% at 30% 62%, #fff 0 60%, transparent 100%),
+    radial-gradient(ellipse 30% 62% at 52% 44%, #fff 0 60%, transparent 100%),
+    radial-gradient(ellipse 34% 50% at 72% 62%, #fff 0 60%, transparent 100%),
+    radial-gradient(ellipse 50% 34% at 50% 78%, #f4f8ff 0 60%, transparent 100%);
+  filter: blur(7px);
+  animation: passa linear infinite;
+}
+
+.leves .l1 { top: 10px; left: -380px; animation-duration: 70s; opacity: .75; }
+.leves .l2 { top: 90px; left: -380px; animation-duration: 95s; animation-delay: -50s; opacity: .55; animation-name: passa-p; }
+.leves .l3 { top: 40px; left: -380px; animation-duration: 82s; animation-delay: -22s; opacity: .6; animation-name: passa-g; }
+
+.pesadas .nuvem { filter: blur(9px) brightness(.6); width: 440px; height: 150px; }
+.pesadas .p1 { top: -40px; left: -460px; animation-duration: 48s; }
+.pesadas .p2 { top: -20px; left: -460px; animation-duration: 60s; animation-delay: -28s; }
+.pesadas .p3 { top: -50px; left: -460px; animation-duration: 54s; animation-delay: -12s; }
+
+@keyframes passa   { to { transform: translateX(calc(100vw + 900px)); } }
+@keyframes passa-p { to { transform: translateX(calc(100vw + 900px)) scale(.8); } }
+@keyframes passa-g { to { transform: translateX(calc(100vw + 900px)) scale(1.1); } }
+
+.neblina {
+  background: linear-gradient(to top, rgba(175, 192, 210, .45) 0%, transparent 65%);
+  opacity: 0;
+}
+
+.relampago {
+  background: radial-gradient(ellipse at 40% 0%, #f4f8ff 0%, rgba(210, 225, 255, .8) 60%);
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+/* ===================== CONTEÚDO ===================== */
+
+main {
+  position: relative;
+  z-index: 2;
+  max-width: 980px;
+  margin: -56px auto 48px;
+  padding: 0 16px;
+}
+
+.cartao {
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: var(--sombra);
+}
+
+.favoritas {
+  margin-bottom: 16px;
+}
+
+#resultado {
+  display: grid;
+  gap: 16px;
+}
+
+#resultado:empty {
+  display: none;
+}
+
+h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+h3 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* favoritas */
+
+.favoritas h2 {
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: var(--texto-2);
+  font-weight: 500;
+}
+
+#lista-favoritas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.favorita {
+  display: flex;
+  overflow: hidden;
+  background: var(--card-2);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  transition: border-color .15s;
+}
+
+.favorita:hover {
+  border-color: var(--azul);
+}
+
+.favorita button {
+  font-size: 15px;
+  padding: 7px 14px;
+  color: var(--texto);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.favorita .abrir {
+  font-weight: 500;
+}
+
+.favorita .abrir:hover {
+  color: var(--azul);
+}
+
+.favorita .remover {
+  padding: 7px 12px 7px 10px;
+  color: var(--texto-2);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.favorita .remover:hover {
+  color: var(--perigo);
+}
+
+#lista-favoritas .vazia {
+  color: var(--texto-2);
+  font-size: 15px;
+}
+
+/* clima agora */
+
+.agora {
+  color: #fff;
+  background: linear-gradient(135deg, #2b6fcf 0%, #1a4f9e 100%);
+  border: 0;
+}
+
+.agora h2 {
+  font-size: clamp(24px, 4vw, 30px);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: #fff;
+}
+
+.agora-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.local {
+  margin: 0;
+  font-weight: 300;
+  opacity: .9;
+}
+
+#favoritar {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+#favoritar:hover {
+  background: rgba(255, 255, 255, .28);
+}
+
+#favoritar.favoritada {
+  color: #1a2330;
+  background: var(--amarelo);
+  border-color: var(--amarelo);
+}
+
+.agora-corpo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 18px 0 20px;
+}
+
+.agora-emoji {
+  font-size: clamp(56px, 11vw, 80px);
+  line-height: 1;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .25));
+}
+
+.agora-graus {
+  font-size: clamp(72px, 14vw, 108px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+
+.agora-cond {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.agora-cond strong {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.agora-cond span {
+  font-weight: 300;
+  opacity: .9;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 16px;
+}
+
+.stat-rotulo {
+  font-size: 14px;
+  font-weight: 300;
+  opacity: .9;
+}
+
+.stat strong {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.coords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin: 16px 0 0;
+  font-size: 13px;
+  font-weight: 300;
+  opacity: .75;
+}
+
+/* previsão */
+
+.previsao {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 16px 12px;
+  text-align: center;
+  background: var(--card-2);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+}
+
+.dia.hoje {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 1px var(--azul);
+}
+
+.dia-nome {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.dia-data {
+  font-size: 13px;
+  color: var(--texto-2);
+}
+
+.dia-emoji {
+  margin: 6px 0;
+  font-size: 38px;
+  line-height: 1;
+}
+
+.dia-temps {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.dia-temps strong {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.dia-temps span {
+  font-size: 17px;
+  color: var(--texto-2);
+}
+
+.barra {
+  width: 100%;
+  height: 6px;
+  margin: 12px 0 4px;
+  overflow: hidden;
+  background: var(--borda);
+  border-radius: 999px;
+}
+
+.barra i {
+  display: block;
+  height: 100%;
+  background: var(--azul);
+  border-radius: inherit;
+}
+
+.dia small {
+  font-size: 13px;
+  color: var(--texto-2);
+}
+
+/* mapas */
+
+.abas-mapa {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 14px;
+  background: var(--card-2);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+}
+
+.abas-mapa button {
+  padding: 7px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--texto-2);
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+
+.abas-mapa button:hover {
+  color: var(--texto);
+}
+
+.abas-mapa button.ativa {
+  color: #fff;
+  background: var(--azul-esc);
+}
+
+#mapa {
+  display: block;
+  width: 100%;
+  height: 440px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+}
+
+.credito-mapa {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--texto-2);
+}
+
+.credito-mapa a {
+  color: inherit;
+}
+
+/* avisos, carregando e estado inicial */
+
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.aviso p {
+  margin: 0;
+}
+
+.aviso .detalhe {
+  font-size: 14px;
+  color: var(--texto-2);
+}
+
+.aviso-emoji {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.aviso.erro {
+  border-color: var(--perigo);
+}
+
+.spinner {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--borda);
+  border-top-color: var(--azul);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 520px) {
+  .topo {
+    padding: 32px 12px 80px;
+  }
+
+  main {
+    padding: 0 12px;
+  }
+
+  .cartao {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .busca button {
+    padding: 0 18px;
+  }
+
+  #mapa {
+    height: 340px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sol .raios,
+  .nuvem,
+  .spinner {
+    animation: none;
+  }
+
+  .leves .nuvem {
+    left: 20%;
+  }
+}
+/* ===== Efeitos de clima no cartão "agora" (cole no final do style.css) ===== */
+
+.agora {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.agora > *:not(.fx) {
+  position: relative;
+  z-index: 2;
+}
+
+.agora.tempo-nublado { background: linear-gradient(135deg, #5f7893 0%, #36495e 100%); }
+.agora.tempo-chuva   { background: linear-gradient(135deg, #34465a 0%, #141f2b 100%); }
+.agora.tempo-neve    { background: linear-gradient(135deg, #7393b8 0%, #3f5c82 100%); }
+
+.fx {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---- sol ---- */
+
+.fx-sol .disco {
+  position: absolute;
+  top: -34px;
+  right: 56px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fffbe6, #ffe27a 70%);
+  box-shadow: 0 0 60px 26px rgba(255, 232, 140, .65);
+}
+
+.fx-sol .raios {
+  position: absolute;
+  top: -170px;
+  right: -110px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 240, 190, .26) 0 6deg, transparent 6deg 20deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 68%);
+          mask-image: radial-gradient(circle, #000 0%, transparent 68%);
+  filter: blur(3px);
+  animation: gira 80s linear infinite;
+}
+
+/* ---- nuvens ---- */
+
+.fx-nuvem {
+  position: absolute;
+  left: -340px;
+  width: 320px;
+  height: 110px;
+  opacity: .7;
+  background:
+    radial-gradient(ellipse 34% 50% at 30% 62%, #fff 0 60%, transparent 100%),
+    radial-gradient(ellipse 30% 62% at 52% 44%, #fff 0 60%, transparent 100%),
+    radial-gradient(ellipse 34% 50% at 72% 62%, #fff 0 60%, transparent 100%),
+    radial-gradient(ellipse 50% 34% at 50% 78%, #f4f8ff 0 60%, transparent 100%);
+  filter: blur(6px);
+  animation: fx-passa linear infinite;
+}
+
+.fx-nuvem.n1 { top: 8px;   animation-duration: 70s; }
+.fx-nuvem.n2 { top: 110px; animation-duration: 95s; animation-delay: -50s; opacity: .5; transform: scale(.85); }
+.fx-nuvem.n3 { top: 210px; animation-duration: 82s; animation-delay: -22s; opacity: .55; }
+
+.tempo-chuva .fx-nuvem { filter: blur(7px) brightness(.55); opacity: .85; }
+
+@keyframes fx-passa {
+  to { transform: translateX(1500px); }
+}
+
+/* ---- chuva ---- */
+
+.fx-gota {
+  position: absolute;
+  top: -24px;
+  width: 2px;
+  height: 18px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, transparent, rgba(190, 215, 255, .85));
+  animation: fx-cai linear infinite;
+}
+
+@keyframes fx-cai {
+  from { transform: translate(0, 0) rotate(10deg); }
+  to   { transform: translate(-70px, 520px) rotate(10deg); }
+}
+
+/* ---- neve ---- */
+
+.fx-floco {
+  position: absolute;
+  top: -10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .9);
+  animation: fx-neva linear infinite;
+}
+
+@keyframes fx-neva {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(18px, 260px); }
+  100% { transform: translate(-12px, 520px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-sol .raios,
+  .fx-nuvem,
+  .fx-gota,
+  .fx-floco {
+    animation: none;
+  }
+
+  .fx-nuvem.n1 { left: 10%; }
+  .fx-nuvem.n2 { left: 45%; }
+  .fx-nuvem.n3 { left: 70%; }
+  .fx-gota, .fx-floco { top: 30%; }
+}
