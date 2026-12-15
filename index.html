@@ -34,13 +34,13 @@
       <h1>Stormwatch</h1>
       <p class="subtitulo">O clima de qualquer cidade, agora e nos próximos dias.</p>
 
-      <div class="busca">
+      <form class="busca" id="form-busca">
         <div class="campo">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input type="text" id="cidade" placeholder="Digite o nome da cidade" aria-label="Nome da cidade" autocomplete="off">
         </div>
-        <button type="button" id="buscar">Pesquisar</button>
-      </div>
+        <button type="submit" id="buscar">Pesquisar</button>
+      </form>
     </div>
   </header>
 
@@ -50,10 +50,10 @@
       <ul id="lista-favoritas"></ul>
     </section>
 
+    <section id="localidades" class="cartao" hidden aria-label="Resultados da pesquisa"></section>
     <section id="resultado" aria-live="polite"></section>
+    <footer class="credito-mapa">Dados meteorológicos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></footer>
   </main>
 
-  <script src="script.js"></script>
-  <script src="fundo.js"></script>
-</body>
+  <script type="module" src="./js/main.js"></script></body>
 </html>
